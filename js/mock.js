@@ -82,8 +82,10 @@ function drawTime(mine) {
     html += `<tr><th>${p}</th>` + days.map((_, i) => {
       const n = at(i + 1, p);
       if (n < 0) return '<td></td>';
-      const first = at(i + 1, p - 1) !== n;  // 이어지는 칸은 색만 칠함
-      return `<td class="${first ? '' : 'cont'}" style="background:${colors[n % colors.length]}" title="${esc(mine[n].name)}">${first ? esc(mine[n].name) : ''}</td>`;
+      if (at(i + 1, p - 1) === n) return '';  // 위 칸이 이미 차지함
+      let span = 1;
+      while (at(i + 1, p + span) === n) span++;
+      return `<td rowspan="${span}" style="background:${colors[n % colors.length]};text-align:center;vertical-align:middle" title="${esc(mine[n].name)}">${esc(mine[n].name)}</td>`;
     }).join('') + '</tr>';
   }
   $('time').innerHTML = html + '</table>';
