@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수강신청 시간 설정</title>
+<link rel="stylesheet" href="../css/fst.css">
+</head>
+<body>
+<header><img src="../img/crest.png" alt=""><div><strong>고려대학교</strong><span>KOREA UNIVERSITY</span></div></header>
+<main>
+<h1>수강신청 시간 설정</h1>
+<table>
+<tr><th>현재 시간</th><td id="currentTime">--:--:--</td></tr>
+<tr><th>설정된 시간</th><td><span id="savedTimeBox"><span id="savedTimeText">없음</span></span></td></tr>
+<tr><th><label for="registrationDate">신청 날짜</label></th><td><input type="date" id="registrationDate" required></td></tr>
+<tr><th><label for="registrationTime">시작 시간</label></th><td><input type="time" id="registrationTime" step="1" required></td></tr>
+</table>
+<div class="actions"><button type="button" onclick="saveRegistrationTime()">시간 설정 완료</button></div>
+<ul class="notes">
+<li>설정한 시간 전에는 신청 버튼을 눌러도 신청되지 않습니다.</li>
+<li>시간을 새로 설정하면 신청 과목과 관심과목이 모두 지워집니다.</li>
+</ul>
+</main>
+<script>
+// toISOString()은 UTC 기준이라, 내 컴퓨터 시간 기준 날짜를 직접 만든다
+function toLocalDate(d) {
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+// 현재 시간 표시
+function updateCurrentTime() {
+    const now = new Date();
+    const timeString = now.toLocaleTimeString('ko-KR', { 
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    });
+    document.getElementById('currentTime').textContent = timeString;
+}
+
+// 1초마다 시간 업데이트
+setInterval(updateCurrentTime, 1000);
+updateCurrentTime();
+
+// 페이지 로드 시 저장된 시간 표시
+window.addEventListener('DOMContentLoaded', function() {
+    const savedDateTime = localStorage.getItem('registrationDateTime');
+    if (savedDateTime) {
+        const dt = new Date(savedDateTime);
+        const dateStr = dt.toLocaleDateString('ko-KR', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+        
+        document.getElementById('savedTimeBox').style.display = 'block';
+        document.getElementById('savedTimeText').textContent = dateStr;
+        
+        // 입력 필드에도 값 설정
+        const dateInput = toLocalDate(dt);
+        const timeInput = dt.toTimeString().split(' ')[0];
+        document.getElementById('registrationDate').value = dateInput;
+        document.getElementById('registrationTime').value = timeInput;
+    } else {
+        // 기본값: 오늘 날짜
+        const today = toLocalDate(new Date());
+        document.getElementById('registrationDate').value = today;
+    }
+});
+
+// 시간 설정 저장
+function saveRegistrationTime() {
+    const dateValue = document.getElementById('registrationDate').value;
+    const timeValue = document.getElementById('registrationTime').value;
+    
+    if (!dateValue || !timeValue) {
+        alert('날짜와 시간을 모두 입력해주세요.');
+        return;
+    }
+    
+    // 날짜와 시간 결합
+    const dateTimeString = dateValue + 'T' + timeValue;
+    const registrationDateTime = new Date(dateTimeString);
+    
+    // localStorage에 저장
+    localStorage.setItem('registrationDateTime', registrationDateTime.toISOString());
+    
+    // 기존에 신청해둔 과목 초기화
+    localStorage.setItem('enrolled', JSON.stringify([]));
+    localStorage.setItem('cart', JSON.stringify([]));
+    
+    // 확인 메시지
+    const confirmMsg = `수강신청 시간이 설정되었습니다!\n\n` +
+                      ` ${registrationDateTime.toLocaleDateString('ko-KR', {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric'
+                      })}\n` +
+                      ` ${registrationDateTime.toLocaleTimeString('ko-KR', {
+                          hour12: false,
+                          hour: '2-digit',
+                          minute: '2-digit',
+                          second: '2-digit'
+                      })}\n\n` +
+                      `수강신청 페이지로 이동합니다.`;
+    
+    alert(confirmMsg);
+    
+    // 수강신청 페이지로 이동 (같은 폴더의 index.html로)
+    window.location.href = 'index.html';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모의 수강신청</title>
+<link rel="stylesheet" href="../css/mock.css"></head><body class="main">
+<div class="app">
+<header class="header"><div class="header-left"><div class="brand"><img class="crest" src="../img/korea_logo.png" alt=""></div><span class="mock">모의 수강신청 (연습용)</span></div><div class="header-right"><a class="time-btn" href="time-setup.html">시간 설정</a></div></header>
+<div class="layout">
+<aside class="sidebar"><ul class="menu">
+<li class="menu-item ko" data-v="enroll"><span>수강신청</span></li>
+<li class="menu-item ko" data-v="cart"><span>수강희망/관심과목 등록</span></li>
+<li class="menu-group open"><div class="menu-item has-sub ko"><span>과목조회</span></div>
+<ul class="submenu"><li class="submenu-item ko active" data-v="search">학부 과목조회</li></ul></li>
+</ul></aside>
+<main class="contents">
+<section id="search">
+ <form id="f" class="form-search"><div class="c" style="grid-row:1;grid-column:1/3"><select disabled><option>2027</option></select><select disabled><option>1학기</option></select></div><label class="t" for="" style="grid-area:1/3">캠퍼스</label><div class="c" style="grid-area:1/4"><select disabled><option>세종</option></select></div><label class="t" for="" style="grid-area:1/5">대학구분</label><div class="c" style="grid-area:1/6"><select disabled><option>대학</option></select></div><label class="t" for="pCourDiv" style="grid-area:1/7">이수구분</label><div class="c" style="grid-area:1/8"><select id="pCourDiv"><option value="00">전공</option><option value="24">학문의기초</option><option value="01">교양</option><option value="30">교직</option><option value="41">군사학</option><option value="71">평생교육사</option></select></div><div class="c" style="grid-area:1/9"><select id="pCol"><option value="6112">공공정책대학</option><option value="4460">과학기술대학</option><option value="6111">글로벌비즈니스대학</option><option value="6113">문화스포츠대학</option><option value="6759">스마트도시학부</option><option value="5314">약학대학</option><option value="7544">취·창업지원센터(관)</option></select></div><div class="c" style="grid-area:1/10"><select id="pDept"></select></div><div class="c" style="grid-area:1/9"><select id="pGroupCd" hidden><option value="">전체</option><option value="24">1학년세미나</option><option value="23">ACADEMIC ENGLISH</option><option value="49">DS/AI</option><option value="48">GLOBAL ENGLISH</option><option value="16">과학과기술</option><option value="44">글쓰기</option><option value="13">문학과예술</option><option value="15">사회의이해</option><option value="32">선택교양</option><option value="46">선택교양(기초과학)</option><option value="11">세계의문화</option><option value="12">역사의탐구</option><option value="14">윤리와사상</option><option value="17">정량적사고</option></select></div><label class="t" for="credit" style="grid-area:2/1">학점</label><div class="c" style="grid-area:2/2"><input id="credit" inputmode="numeric"></div><label class="t" for="day" style="grid-area:2/3">요일</label><div class="c" style="grid-area:2/4"><select id="day"><option value="">전체</option><option value="1">월</option><option value="2">화</option><option value="3">수</option><option value="4">목</option><option value="5">금</option><option value="6">토</option></select></div><label class="t" for="from" style="grid-area:2/5">교시</label><div class="c" style="grid-area:2/6"><input id="from" type="number" placeholder="시작">~<input id="to" type="number" placeholder="끝"><button type="button" disabled>교시확인표</button></div><label class="t" for="prof" style="grid-area:2/7">담당교수</label><div class="c" style="grid-area:2/8"><span class="short"><input id="prof"></span></div><label class="t" for="code" style="grid-area:3/1">학수번호</label><div class="c" style="grid-area:3/2"><input id="code" maxlength="7"></div><label class="t" for="cls" style="grid-area:3/3">분반</label><div class="c" style="grid-area:3/4"><input id="cls" maxlength="2"></div><label class="t" for="name" style="grid-area:3/5">교과목명</label><div class="c" style="grid-row:3;grid-column:6/8"><input id="name"></div><div class="c" style="grid-area:3/8"><button class="btn-sub">조회</button><button type="reset">초기화</button></div></form>
+ <div class="bar"><h1>검색결과 (Total : <em id="count">0</em>)</h1>
+  <div><label><input type="checkbox" id="eng"> 영어강의만</label> <input id="kw" placeholder="필터검색어 입력"></div></div>
+ <div class="scroll" id="result"></div>
+ <div id="enroll" class="enroll">
+  <div><div class="bar"><h1>신청된 과목 (<em id="sum"></em>)</h1></div><div class="scroll" id="mine"></div></div>
+  <div><div class="bar"><h1>시간표</h1></div><div id="time"></div></div>
+ </div>
+ <details class="notice" open><summary>안내</summary><ul>
+  <li class="red">검색 후 필터검색어를 입력하면 검색어에 포함된 데이터만 볼 수 있습니다.</li>
+  <li>신청·관심 버튼은 연습용이며 실제 수강신청에 반영되지 않습니다.</li></ul></details>
+</section>
+<section id="cart" hidden><div class="bar"><h1>관심과목</h1></div><div class="scroll" id="wish"></div></section>
+</main></div></div>
+<script src="../js/sugang-original-data.js"></script>
+<script src="../js/mock.js"></script></body></html>
